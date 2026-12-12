@@ -14,7 +14,7 @@
 "! service, where there is no sibling BSP, the abap2UI5 HTTP handler hands the
 "! absolute path to the frontend instead - either way nothing in abap2UI5 or in
 "! its frontend BSP has to be patched for this repository to be reachable.
-CLASS z2ui5_cl_ccc DEFINITION
+CLASS /z2ui5/cl_ccc DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC .
@@ -45,9 +45,9 @@ CLASS z2ui5_cl_ccc DEFINITION
     "! @parameter result | the unchanged view builder, for chaining
     CLASS-METHODS xmlns
       IMPORTING
-        view          TYPE REF TO z2ui5_cl_ui5_view_builder
+        view          TYPE REF TO /z2ui5/cl_ui5_view_builder
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_cl_ui5_view_builder.
+        VALUE(result) TYPE REF TO /z2ui5/cl_ui5_view_builder.
 
     "! Render the bootstrap element of this extension.
     "!
@@ -61,9 +61,9 @@ CLASS z2ui5_cl_ccc DEFINITION
     "! @parameter result | the unchanged view builder, for chaining
     CLASS-METHODS render
       IMPORTING
-        view          TYPE REF TO z2ui5_cl_ui5_view_builder
+        view          TYPE REF TO /z2ui5/cl_ui5_view_builder
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_cl_ui5_view_builder.
+        VALUE(result) TYPE REF TO /z2ui5/cl_ui5_view_builder.
 
     "! Render the Example control - the template control this repository
     "! ships. Replace it with builders for your own controls.
@@ -76,12 +76,12 @@ CLASS z2ui5_cl_ccc DEFINITION
     "! @parameter result | the unchanged view builder, for chaining
     CLASS-METHODS example
       IMPORTING
-        view          TYPE REF TO z2ui5_cl_ui5_view_builder
+        view          TYPE REF TO /z2ui5/cl_ui5_view_builder
         text          TYPE string OPTIONAL
         color         TYPE string OPTIONAL
         press         TYPE string OPTIONAL
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_cl_ui5_view_builder.
+        VALUE(result) TYPE REF TO /z2ui5/cl_ui5_view_builder.
 
     "! Emit one element of this extension, skipping the attributes the caller
     "! left empty.
@@ -107,18 +107,18 @@ CLASS z2ui5_cl_ccc DEFINITION
     "! @parameter result | the unchanged view builder, for chaining
     CLASS-METHODS tag
       IMPORTING
-        view          TYPE REF TO z2ui5_cl_ui5_view_builder
+        view          TYPE REF TO /z2ui5/cl_ui5_view_builder
         name          TYPE string
         a             TYPE ty_t_attr OPTIONAL
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_cl_ui5_view_builder.
+        VALUE(result) TYPE REF TO /z2ui5/cl_ui5_view_builder.
 
   PROTECTED SECTION.
   PRIVATE SECTION.
 ENDCLASS.
 
 
-CLASS z2ui5_cl_ccc IMPLEMENTATION.
+CLASS /z2ui5/cl_ccc IMPLEMENTATION.
 
   METHOD xmlns.
 
