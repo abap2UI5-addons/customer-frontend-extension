@@ -14,13 +14,13 @@
 "! must not hit other apps on the page apply to this view only</li>
 "! </ul>
 "! z2ui5_cl_ccc=>render( ) loads all of it, once per page.
-CLASS z2ui5_cl_ccc_sample_01 DEFINITION
+CLASS /z2ui5/cl_ccc_sample_01 DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    INTERFACES z2ui5_if_app.
+    INTERFACES /z2ui5/if_app.
 
     TYPES:
       BEGIN OF ty_s_row,
@@ -37,7 +37,7 @@ CLASS z2ui5_cl_ccc_sample_01 DEFINITION
     DATA descending  TYPE abap_bool.
 
   PROTECTED SECTION.
-    DATA client TYPE REF TO z2ui5_if_client.
+    DATA client TYPE REF TO /z2ui5/if_client.
 
     METHODS view_display.
     METHODS on_event.
@@ -47,10 +47,10 @@ CLASS z2ui5_cl_ccc_sample_01 DEFINITION
 ENDCLASS.
 
 
-CLASS z2ui5_cl_ccc_sample_01 IMPLEMENTATION.
+CLASS /z2ui5/cl_ccc_sample_01 IMPLEMENTATION.
 
-  METHOD z2ui5_if_app~main.
-      DATA temp1 TYPE z2ui5_cl_ccc_sample_01=>ty_t_row.
+  METHOD /z2ui5/if_app~main.
+      DATA temp1 TYPE /z2ui5/cl_ccc_sample_01=>ty_t_row.
       DATA temp2 LIKE LINE OF temp1.
 
     me->client = client.
@@ -86,19 +86,19 @@ CLASS z2ui5_cl_ccc_sample_01 IMPLEMENTATION.
 
   METHOD view_display.
 
-    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA root TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA icons TYPE REF TO z2ui5_cl_ui5_view_builder.
+    DATA view TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA root TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA page TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA icons TYPE REF TO /z2ui5/cl_ui5_view_builder.
     DATA temp1 TYPE string_table.
     DATA temp3 LIKE temp1.
     DATA icon LIKE LINE OF temp3.
       DATA temp4 TYPE string_table.
-    DATA table TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA columns TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA item TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA cells TYPE REF TO z2ui5_cl_ui5_view_builder.
-    view = z2ui5_cl_ui5_view_builder=>factory( ).
+    DATA table TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA columns TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA item TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA cells TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    view = /z2ui5/cl_ui5_view_builder=>factory( ).
 
     " customerApp scopes the rules of css/style.css that must not reach the
     " other apps on the page
@@ -117,7 +117,7 @@ CLASS z2ui5_cl_ccc_sample_01 IMPLEMENTATION.
         )->a( n = `class`
               v = `customerApp` ).
 
-    z2ui5_cl_ccc=>xmlns( root ).
+    /z2ui5/cl_ccc=>xmlns( root ).
 
     page = root->ele( `Page`
         )->a( n = `title`
@@ -125,7 +125,7 @@ CLASS z2ui5_cl_ccc_sample_01 IMPLEMENTATION.
 
     " loads the icon font, the icon names and the stylesheet - before the
     " controls that use them
-    z2ui5_cl_ccc=>render( page ).
+    /z2ui5/cl_ccc=>render( page ).
 
     " 1. the icon font: sap-icon://my-icons/<name>
     icons = page->ele( `HBox`

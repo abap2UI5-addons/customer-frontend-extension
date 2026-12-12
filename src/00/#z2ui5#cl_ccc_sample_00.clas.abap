@@ -9,20 +9,20 @@
 "! frontend BSP was touched to make that work.
 "!
 "! Keep it as a smoke test after every deployment of this repository.
-CLASS z2ui5_cl_ccc_sample_00 DEFINITION
+CLASS /z2ui5/cl_ccc_sample_00 DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    INTERFACES z2ui5_if_app.
+    INTERFACES /z2ui5/if_app.
 
     " ONLY bound data here - PUBLIC attributes are serialized every roundtrip
     DATA text  TYPE string.
     DATA color TYPE string.
 
   PROTECTED SECTION.
-    DATA client TYPE REF TO z2ui5_if_client.
+    DATA client TYPE REF TO /z2ui5/if_client.
 
     METHODS view_display.
     METHODS on_event.
@@ -31,9 +31,9 @@ CLASS z2ui5_cl_ccc_sample_00 DEFINITION
 ENDCLASS.
 
 
-CLASS z2ui5_cl_ccc_sample_00 IMPLEMENTATION.
+CLASS /z2ui5/cl_ccc_sample_00 IMPLEMENTATION.
 
-  METHOD z2ui5_if_app~main.
+  METHOD /z2ui5/if_app~main.
 
     me->client = client.
     IF client->check_on_init( ) IS NOT INITIAL.
@@ -48,11 +48,11 @@ CLASS z2ui5_cl_ccc_sample_00 IMPLEMENTATION.
 
   METHOD view_display.
 
-    DATA view TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA root TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA page TYPE REF TO z2ui5_cl_ui5_view_builder.
-    DATA box TYPE REF TO z2ui5_cl_ui5_view_builder.
-    view = z2ui5_cl_ui5_view_builder=>factory( ).
+    DATA view TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA root TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA page TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    DATA box TYPE REF TO /z2ui5/cl_ui5_view_builder.
+    view = /z2ui5/cl_ui5_view_builder=>factory( ).
 
     root = view->ele( n  = `View`
                             ns = `mvc`
@@ -66,7 +66,7 @@ CLASS z2ui5_cl_ccc_sample_00 IMPLEMENTATION.
               v = `100%` ).
 
     " declares xmlns:z2ui5_ccc="z2ui5_ccc.cc" - once per view, on the root
-    z2ui5_cl_ccc=>xmlns( root ).
+    /z2ui5/cl_ccc=>xmlns( root ).
 
     page = root->ele( `Page`
         )->a( n = `title`
@@ -87,7 +87,7 @@ CLASS z2ui5_cl_ccc_sample_00 IMPLEMENTATION.
     " The bootstrap element: registers the resource roots, libraries, icon
     " fonts, icons and stylesheets declared in app/webapp/cc/Extension.js.
     " Add it before the controls that depend on any of them.
-    z2ui5_cl_ccc=>render( page ).
+    /z2ui5/cl_ccc=>render( page ).
 
     box = page->ele( `VBox`
         )->a( n = `class`
@@ -113,7 +113,7 @@ CLASS z2ui5_cl_ccc_sample_00 IMPLEMENTATION.
               v = `20rem` ).
 
     " the control this repository ships - z2ui5_ccc/cc/Example.js
-    z2ui5_cl_ccc=>example( view  = box
+    /z2ui5/cl_ccc=>example( view  = box
                            text  = client->_bind( text )
                            color = client->_bind( color )
                            press = client->_event( `PRESS` ) ).
