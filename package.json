@@ -50,10 +50,10 @@
       ]
     },
     "renameSkip": {
-      "src/01/": "the BSP Z2UI5_CCC (WAPA) and its two ICF nodes - abaplint 2.120.120 has no WAPA renamer (abap2UI5 backlog item abaplint-rename-wapa, abaplint PR #4721), and the abap2UI5 frontend reserves the resource root z2ui5_ccc; install the BSP unrenamed"
+      "src/01/": "the BSP Z2UI5_CCC (WAPA) and its two ICF nodes - abaplint renames a BSP since 2.120.121, but the abap2UI5 frontend loads the customer controls from /sap/bc/ui5_ui5/sap/z2ui5_ccc under the resource root z2ui5_ccc (bundle/webapp/Component.js), and a renamed abap2UI5 keeps that path: its frontend namespace stays z2ui5 on purpose. A renamed BSP would not be found; install it unrenamed"
     },
     "renameLiterals": {
-      "z2ui5_ccc": "z2ui5_cl_ccc=>c_ns, the resource root of the BSP that src/01 keeps unrenamed (abaplint-rename-wapa)"
+      "z2ui5_ccc": "z2ui5_cl_ccc=>c_ns, the resource root of the BSP that src/01 keeps unrenamed - the name the abap2UI5 frontend loads the customer controls under"
     }
   }
 }
