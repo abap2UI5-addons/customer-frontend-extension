@@ -98,9 +98,11 @@ template into their own namespace by hand does not need it; it is for an
 installation renamed as a whole. Not complete yet - `package.json` `config`,
 printed on every run:
 
-- **`src/01` is not renamed** (`renameSkip`): abaplint cannot rename a BSP
-  (WAPA) - abap2UI5 backlog item `abaplint-rename-wapa`, abaplint PR #4721 -
-  and the abap2UI5 frontend reserves the resource root `z2ui5_ccc`.
+- **`src/01` is not renamed** (`renameSkip`): the abap2UI5 frontend loads the
+  customer controls from `/sap/bc/ui5_ui5/sap/z2ui5_ccc` under the resource
+  root `z2ui5_ccc`, and a renamed abap2UI5 keeps that path (its frontend
+  namespace stays `z2ui5`). abaplint could rename the BSP since 2.120.121, but
+  a renamed BSP would not be found.
 - **One literal stays** (`renameLiterals`): `z2ui5_cl_ccc=>c_ns`, that
   resource root. Any other literal naming a `z2ui5_` object fails the check.
 

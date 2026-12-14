@@ -7,9 +7,10 @@ name: build-rename
 # 10 characters; rename abap2UI5 and every addon of the installation with the
 # same name.
 #
-# Without src/01, the BSP Z2UI5_CCC: abaplint cannot rename a BSP (abap2UI5
-# backlog item abaplint-rename-wapa) - package.json config, which
-# .github/scripts/rename.mjs reads and prints on every run.
+# Without src/01, the BSP Z2UI5_CCC: the abap2UI5 frontend loads the customer
+# controls from /sap/bc/ui5_ui5/sap/z2ui5_ccc, renamed or not, so the BSP
+# keeps its name - package.json config, which .github/scripts/rename.mjs
+# reads and prints on every run.
 
 on:
   workflow_dispatch:
