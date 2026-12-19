@@ -14,7 +14,7 @@ README.md is the user documentation; keep it and this file in step.
 | `tools/app2bsp.mjs` | Generates `src/01/` from `app/webapp/`: a BSP page per file, the UI5 repository path mapping, the page directory and the two ICF nodes. The BSP name, text and ICF parent GUIDs are `config.bsp` in `package.json` |
 | `src/01/` | The BSP `Z2UI5_CCC` and its ICF nodes - **generated**, never edited |
 | `src/z2ui5_cl_ccc.clas.abap` | The ABAP helper the apps call |
-| `src/00/` | The sample app `z2ui5_cl_ccc_sample_00` |
+| `src/00/` | The sample apps: `z2ui5_cl_ccc_sample_00`, the installation check, and `z2ui5_cl_ccc_sample_01`, the customer example |
 
 ## A template, forked per customer
 
