@@ -14,7 +14,7 @@ README.md is the user documentation; keep it and this file in step.
 | `tools/app2bsp.mjs` | Generates `src/01/` from `app/webapp/`: a BSP page per file, the UI5 repository path mapping, the page directory and the two ICF nodes. The BSP name, text and ICF parent GUIDs are `config.bsp` in `package.json` |
 | `src/01/` | The BSP `Z2UI5_CCC` and its ICF nodes - **generated**, never edited |
 | `src/z2ui5_cl_ccc.clas.abap` | The ABAP helper the apps call |
-| `src/00/` | The sample app `z2ui5_cl_ccc_sample_00` |
+| `src/00/` | The sample apps: `z2ui5_cl_ccc_sample_00`, the installation check, and `z2ui5_cl_ccc_sample_01`, the customer example |
 
 ## A template, forked per customer
 
@@ -87,6 +87,9 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
   to the branch `702`, then abaplint on that branch
   (`.github/abaplint/abap_702.jsonc`). Never commit to `702` by hand.
 * `build-rename` (manual) - pushes the renamed branch `rename_<name>`.
+* `build-namespace` - on every push to `main` and after every `ci-702`:
+  the `/Z2UI5/` variants `standard-#z2ui5#` (from `main`) and
+  `702-#z2ui5#` (from `702`). Never commit to those branches by hand.
 * `bump-deps` (monthly; the template pin moves only with the
   `DEPS_TOKEN` secret). No sibling addon, so no `.github/deps.json`.
 
