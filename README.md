@@ -261,6 +261,7 @@ abap2UI5 frontend  ──►  loads z2ui5_ccc/cc/Extension.js from YOUR BSP
                           ├─ resource roots of other BSPs
                           ├─ UI5 reuse libraries
                           ├─ icon fonts (IconPool)
+                          ├─ icons of a font served here (IconPool)
                           └─ stylesheets
 ```
 
