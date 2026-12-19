@@ -15,12 +15,15 @@ name: ci
 #                 pull request (ci-702 publishes the branch 702)
 #   rename        the namespace rename (npm run rename) - without the BSP in
 #                 src/01, see AGENTS.md "Namespace rename"
+#   abap2ui5lint  the sample apps and the views they build (abap2ui5lint.jsonc),
+#                 the property gate only: the headless view render validates
+#                 views against the UI5 runtime, which does not know
+#                 z2ui5_ccc.cc.Example - a control shipped from its own BSP is
+#                 invisible to it by definition - so render is off there and
+#                 here (abap2ui5lint-render). No badges configured, so nothing
+#                 is published to the branch `badges`
 #
-# No abap2UI5-linter here: its headless view render validates views against
-# the UI5 metadata snapshot, which does not know z2ui5_ccc.cc.Example - a
-# control shipped from its own BSP is invisible to it by definition - and the
-# repository has no abap2ui5lint.jsonc. No ABAP Unit tests, so no unit job
-# either.
+# No ABAP Unit tests, so no unit job.
 
 on:
   push:
@@ -43,13 +46,15 @@ jobs:
   check:
     # the template's publish-badges asks for contents: write, and GitHub
     # refuses a run whose called job asks for more than the caller grants;
-    # with abap2ui5lint off it never runs, every other job is read-only
+    # with no badge files written it publishes nothing, every other job is
+    # read-only
     permissions:
       contents: write
     uses: abap2UI5-addons/rap-runtime/.github/workflows/addon-check.yaml@d1df7e4eed5e835f7d36857b1b31bfefe30a1598 # ci-v1.2.0
     with:
       abaplint: '["./abaplint.jsonc", ".github/abaplint/abap_cloud.jsonc"]'
       npm-scripts: '["check:js", "check:bsp", "check:702"]'
-      abap2ui5lint: false
+      abap2ui5lint: true
+      abap2ui5lint-render: false
       rename: true
       canary: ${{ github.event_name == 'schedule' }}

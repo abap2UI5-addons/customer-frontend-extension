@@ -76,9 +76,12 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
   `check / npm run check:702` (`.github/scripts/check-702.sh`, the same file
   as in admin-cockpit: a scratch copy of `src/` in `build/702` downported and
   linted with `abap_702.jsonc`, `src/` is never rewritten - the 7.02 gate of a
-  pull request). No abap2UI5-linter: its
-  render gate cannot know `z2ui5_ccc.cc.Example`, a control shipped from its
-  own BSP, and there is no `abap2ui5lint.jsonc`. No unit tests. `check /
+  pull request). `check / abap2ui5lint` runs the abap2UI5-linter
+  (`abap2ui5lint.jsonc`, `npm run check:abap2ui5`) over the sample apps with
+  the property gate only: its render gate cannot know `z2ui5_ccc.cc.Example`,
+  a control shipped from its own BSP, so `render` is off. The findings the
+  samples had when it came in are frozen in `abap2ui5lint-baseline.json` -
+  fix one, then `npx abap2ui5lint --update-baseline`. No unit tests. `check /
   rename` is the namespace rename check (below).
 * `ci-702` - on every push to `main` `npm run auto_downport`, a force-push
   to the branch `702`, then abaplint on that branch
