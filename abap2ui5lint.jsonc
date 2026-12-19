@@ -1,0 +1,40 @@
+{
+  // abap2UI5-linter - checks a whole app class without an SAP system: the ABAP
+  // and the view it produces, together. Its last rule group is about the
+  // relationship between the two, which is where the defects live that stay
+  // silent at runtime and that no UI5 tooling can see.
+  // https://github.com/abap2UI5/linter
+  "$schema": "./node_modules/@abap2ui5/linter/data/abap2ui5lint.schema.json",
+
+  "paths": ["src"],
+
+  // The oldest release this addon promises to run on, the floor of the core.
+  "ui5": "1.71",
+  "distribution": "openui5",
+
+  // Off on purpose: the render gate validates a view against the UI5 runtime
+  // it loads, and z2ui5_ccc.cc.Example - the control this addon ships from its
+  // own BSP (src/01) - is not in it by definition, so every view that shows it
+  // would fail to load there. The property gate still runs every rule.
+  "render": false,
+
+  // Adoption-time debt: the findings the sample apps had when the linter came
+  // in. They are counted and never listed, a NEW one fails normally, and an
+  // entry whose finding is gone is stale and fails too - so this file only
+  // shrinks. Refresh it with `npx abap2ui5lint --update-baseline` after fixing.
+  "baseline": "abap2ui5lint-baseline.json",
+
+  "failOn": "warning",
+
+  // The opt-in rules the other addons run (0.13.2): a list bound to a table
+  // seeded past the model's 100-entry size limit, a timer tick that sets state
+  // from a value that differs on every call, a raw view whose indentation does
+  // not follow its tree - and chain-house-layout, the builder-chain layout of
+  // abap2UI5 (`--fix` applies it)
+  "rules": {
+    "bound-aggregation-over-size-limit": "error",
+    "timer-tick-changes-state": "error",
+    "xml-indentation": { "severity": "warning" },
+    "chain-house-layout": { "severity": "warning" }
+  }
+}
