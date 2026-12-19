@@ -84,6 +84,9 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
   to the branch `702`, then abaplint on that branch
   (`.github/abaplint/abap_702.jsonc`). Never commit to `702` by hand.
 * `build-rename` (manual) - pushes the renamed branch `rename_<name>`.
+* `build-namespace` - on every push to `main` and after every `ci-702`:
+  the `/Z2UI5/` variants `standard-#z2ui5#` (from `main`) and
+  `702-#z2ui5#` (from `702`). Never commit to those branches by hand.
 * `bump-deps` (monthly; the template pin moves only with the
   `DEPS_TOKEN` secret). No sibling addon, so no `.github/deps.json`.
 
