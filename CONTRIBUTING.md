@@ -10,11 +10,13 @@ Run what CI runs:
 npm ci
 npm run check
 npm run check:702
+npm run rename
 ```
 
-`npm run check` and `npm run check:702` are the steps the workflows run on a
-pull request, so a green run locally is a green run there. `check:702` is
-separate because it fetches the 7.02 dependencies and takes a minute.
+`npm run check`, `npm run check:702` and `npm run rename` are the steps the
+workflows run on a pull request, so a green run locally is a green run there.
+`check:702` is separate because it fetches the 7.02 dependencies and takes a
+minute.
 
 ## What the gates are
 
@@ -25,6 +27,7 @@ separate because it fetches the 7.02 dependencies and takes a minute.
 | `npm run check:js` | every script under `app/webapp/` parses |
 | `npm run check:bsp` | the BSP under `src/01/` is what `npm run app2bsp` generates from `app/webapp/` - never edit it by hand |
 | `npm run check:702` | a scratch copy of `src/` in `build/702`, downported and linted with `.github/abaplint/abap_702.jsonc` - what the branch `702` ships still activates on 7.02; `src/` is never rewritten |
+| `npm run rename` | the namespace rename (CI: `check / rename`) still works - every object renamed with the longest name, `src/01` skipped (AGENTS.md, "Namespace rename") |
 
 Nothing here runs in a browser in CI. Say in the pull request whether the change was tried in a system.
 
