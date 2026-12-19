@@ -91,7 +91,7 @@ CLASS /z2ui5/cl_ccc DEFINITION
     "! builders collect their parameters as `key=value` strings and let this
     "! method drop the ones whose value is initial.
     "!
-    "! Mirrors z2ui5_cl_ui5_view_builder=>tag: the element is added as a child
+    "! Mirrors z2ui5_cl_ui5_view_builder-&gt;tag( ): the element is added as a child
     "! and the cursor stays on the current node, so the caller can keep chaining.
     "!
     "! Every value is written as it is, like a( v = ) of the view builder: a
