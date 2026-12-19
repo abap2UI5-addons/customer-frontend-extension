@@ -16,7 +16,7 @@ import { join, relative, sep, dirname } from "node:path";
 
 // package.json config.bsp:
 //
-//   name        the BSP (WAPA) name, e.g. "Z2UI5_CCI" - also the ICF node
+//   name        the BSP (WAPA) name, e.g. "Z2UI5_CCC" - also the ICF node
 //   text        its description, shown in SE80 and on the ICF node
 //   icfParents  [{ guid, url }] - the ICF nodes the BSP is served from, see
 //               below
