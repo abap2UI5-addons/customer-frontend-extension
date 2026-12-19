@@ -80,7 +80,7 @@ const ICONS = [{
 Every view that calls `z2ui5_cl_ccc=>render( )` can now use
 `sap-icon://my-icons/Regal`. A BSP page is text, so a font has to be a data
 URI; a long base64 string may be split over several lines with a `\` at the
-end of each line (lines stay below 255 characters).
+end of each line (a line may have at most 255 characters).
 
 ## Why
 

@@ -8,7 +8,7 @@
  * This file stays on the page once loaded, also while an app of another
  * package is shown: scope every rule that is not unique to these apps.
  *
- * Every line stays below 255 characters (see AGENTS.md).
+ * Every line has at most 255 characters (see AGENTS.md).
  */
 
 /* Example control of the template (z2ui5_cl_ccc_sample_00) */
